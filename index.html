@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Truly Sorry</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+.container{
+    margin-top:50px;
+    animation:fadeIn 2s;
+}
+
+h1{
+    font-size:50px;
+}
+
+p{
+    font-size:22px;
+    width:80%;
+    margin:auto;
+    line-height:1.6;
+}
+
+button{
+    padding:15px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:white;
+    color:#ff4d6d;
+    margin-top:30px;
+}
+
+.hidden{
+    display:none;
+}
+
+.heart{
+    position:absolute;
+    color:#ff1744;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>❤️ I'm Truly Sorry ❤️</h1>
+
+<p>
+I know I hurt you in many ways.<br><br>
+
+None of it was ever meant to cause you pain.
+Looking back, I realize my mistakes, and I sincerely regret them.
+
+You deserved kindness, patience, and understanding.
+I'm deeply sorry for every tear, every disappointment, and every moment I made things harder for you.
+
+I'm not asking you to forget everything.
+I simply wanted you to know that my apology is genuine.
+
+No matter what happens in the future,
+I truly hope you find happiness, peace, and all the love you deserve.
+
+Thank you for every memory.
+And once again...
+
+<b>I'm really, truly sorry.</b> ❤️
+</p>
+
+<button onclick="startQuiz()">Continue</button>
+
+<div id="quiz" class="hidden">
+
+<h2>Sorry Quiz ❤️</h2>
+
+<p id="question"></p>
+
+<button onclick="nextQuestion(true)">Yes</button>
+<button onclick="nextQuestion(false)">No</button>
+
+</div>
+
+</div>
+
+<script>
+
+for(let i=0;i<40;i++){
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.className="heart";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(3+Math.random()*5)+"s";
+heart.style.fontSize=(15+Math.random()*25)+"px";
+document.body.appendChild(heart);
+}
+
+const questions=[
+"Can you believe this apology comes from the heart?",
+"Do you know that hurting you was never my intention?",
+"Would you keep this apology in your heart, even if just for today?",
+"Can you smile once today?",
+"Will you remember that someone genuinely regrets hurting you?"
+];
+
+let index=0;
+
+function startQuiz(){
+document.getElementById("quiz").classList.remove("hidden");
+document.querySelector("button").style.display="none";
+document.getElementById("question").innerHTML=questions[index];
+}
+
+function nextQuestion(answer){
+index++;
+
+if(index<questions.length){
+document.getElementById("question").innerHTML=questions[index];
+}
+else{
+document.getElementById("quiz").innerHTML=
+"<h2>❤️ Thank You ❤️</h2><p>Whether your answers were yes or no, thank you for taking the time to read this. I wish you nothing but happiness, peace, success, and beautiful moments ahead. I'm truly sorry for the pain I caused. Take care. ❤️</p>";
+}
+}
+
+</script>
+
+</body>
+</html> 
